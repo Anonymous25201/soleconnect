@@ -4,104 +4,826 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SoleConnect | AI-Powered Footwear Marketplace</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: '#4F46E5', // Indigo 600
+                        secondary: '#9333EA', // Purple 600
+                    },
+                    animation: {
+                        'scan': 'scan 2s linear infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        scan: {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-        body { font-family: 'Inter', sans-serif; }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .page-view { display: none; }
+        .page-view.active { display: block; }
+        
+        /* Mobile Frame specifics */
+        .mobile-frame {
+            box-shadow: 0 0 0 12px #0f172a, 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .mobile-view { display: none; }
+        .mobile-view.active { display: block; }
+
+        /* Scanner line */
+        .scanner-line {
+            background: linear-gradient(to bottom, transparent, rgba(79, 70, 229, 0.8), transparent);
+        }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-900">
+<body class="bg-gray-50 text-gray-900 font-sans antialiased overflow-x-hidden">
 
-    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+    <!-- Global Navigation (Hidden on Seller & Mobile views) -->
+    <nav id="global-nav" class="bg-white border-b border-gray-100 sticky top-0 z-50 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-20">
-                <div class="flex items-center">
-                    <span class="text-indigo-600 text-3xl mr-2">✨</span>
-                    <span class="font-bold text-2xl tracking-tight text-gray-900">SoleConnect</span>
+                <div class="flex items-center cursor-pointer" onclick="navigateTo('home')">
+                    <i class="fa-solid fa-sparkles text-primary text-2xl mr-2"></i>
+                    <span class="font-extrabold text-2xl tracking-tight">SoleConnect</span>
                 </div>
                 <div class="hidden md:flex items-center space-x-8">
-                    <a href="#" class="text-gray-900 font-medium hover:text-indigo-600 transition-colors">Marketplace</a>
-                    <a href="#" class="text-gray-500 font-medium hover:text-indigo-600 transition-colors">AI Search</a>
-                    <a href="#" class="text-gray-500 font-medium hover:text-indigo-600 transition-colors">Sell on Sole</a>
+                    <button onclick="navigateTo('marketplace')" class="nav-link text-gray-900 font-medium hover:text-primary transition-colors">Marketplace</button>
+                    <button onclick="navigateTo('ai-search')" class="nav-link text-gray-500 font-medium hover:text-primary transition-colors flex items-center">
+                        <i class="fa-solid fa-camera mr-2"></i> AI Search
+                    </button>
+                    <button onclick="navigateTo('seller')" class="text-gray-500 font-medium hover:text-primary transition-colors">Seller Dashboard</button>
+                    <button onclick="navigateTo('mobile')" class="text-gray-500 font-medium hover:text-primary transition-colors"><i class="fa-solid fa-mobile-screen mr-1"></i> App</button>
                     <button class="bg-black text-white px-6 py-2.5 rounded-full font-medium hover:bg-gray-800 transition-all">Sign In</button>
                 </div>
             </div>
         </div>
     </nav>
 
-    <div class="relative bg-white overflow-hidden border-b border-gray-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24">
-            <div class="text-center max-w-4xl mx-auto">
-                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-gray-900 mb-6">
-                    Discover Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">Next Step</span> with AI.
-                </h1>
-                <p class="text-xl text-gray-500 mb-10 max-w-2xl mx-auto leading-relaxed">
-                    Upload any shoe image, discover similar styles, and shop from hundreds of footwear brands in one intelligent marketplace.
-                </p>
-                <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
-                    <button class="w-full sm:w-auto flex items-center justify-center px-8 py-4 text-base font-medium rounded-full text-white bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-200 transition-all">
-                        🔍 Upload Image
-                    </button>
-                    <button class="w-full sm:w-auto flex items-center justify-center px-8 py-4 text-base font-medium rounded-full text-gray-900 bg-white border border-gray-200 hover:bg-gray-50 shadow-sm transition-all">
-                        🛍 Explore Marketplace
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="max-w-4xl mx-auto px-4 py-16 -mt-12 relative z-10">
-        <div class="bg-white rounded-3xl shadow-xl shadow-gray-200/50 p-8 border border-gray-100">
-            <div class="border-2 border-dashed border-gray-300 rounded-2xl p-12 text-center hover:border-indigo-500 hover:bg-indigo-50 transition-all cursor-pointer group">
-                <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                    <span class="text-2xl">📸</span>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-2">Drop an image here</h3>
-                <p class="text-gray-500">Seen a shoe you love? Upload a photo and let SoleAI find it.</p>
-                <button class="mt-6 px-6 py-2 bg-white border border-gray-200 rounded-full text-sm font-medium hover:bg-gray-50">Browse Files</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="flex justify-between items-end mb-8">
-            <div>
-                <h2 class="text-3xl font-bold text-gray-900">Trending Now</h2>
-                <p class="text-gray-500 mt-2">The most searched and purchased styles this week.</p>
-            </div>
-            <button class="text-indigo-600 font-medium hover:text-indigo-700">View All →</button>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div class="group cursor-pointer">
-                <div class="bg-gray-100 aspect-square rounded-2xl mb-4 overflow-hidden relative">
-                    <div class="absolute top-4 left-4 bg-white px-3 py-1 rounded-full text-xs font-bold shadow-sm">Streetwear</div>
-                    <img src="https://images.unsplash.com/photo-1552346154-21d32810baa3?auto=format&fit=crop&q=80&w=800" alt="Sneaker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                </div>
-                <div class="flex justify-between items-start">
-                    <div>
-                        <p class="text-sm text-gray-500 font-medium mb-1">Nike</p>
-                        <h3 class="font-bold text-gray-900 text-lg">Air Max 270 React</h3>
+    <!-- ========================================== -->
+    <!-- 1. HOME VIEW                               -->
+    <!-- ========================================== -->
+    <section id="view-home" class="page-view active">
+        <!-- Hero Section -->
+        <div class="relative bg-white overflow-hidden border-b border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-32">
+                <div class="text-center max-w-4xl mx-auto">
+                    <div class="inline-flex items-center bg-indigo-50 px-4 py-2 rounded-full text-primary font-medium text-sm mb-6 border border-indigo-100">
+                        <span class="animate-pulse mr-2">●</span> New: AI Outfit Matcher is live
                     </div>
-                    <p class="font-bold text-gray-900 text-lg">$160</p>
+                    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-gray-900 mb-6">
+                        Discover Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Next Step</span> with AI.
+                    </h1>
+                    <p class="text-xl text-gray-500 mb-10 max-w-2xl mx-auto leading-relaxed">
+                        Upload any shoe image, discover similar styles, and shop from hundreds of footwear brands in one intelligent marketplace.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button onclick="navigateTo('ai-search')" class="w-full sm:w-auto flex items-center justify-center px-8 py-4 text-base font-medium rounded-full text-white bg-primary hover:bg-indigo-700 shadow-lg shadow-indigo-200 transition-all transform hover:-translate-y-1">
+                            <i class="fa-solid fa-upload mr-2"></i> Upload Image
+                        </button>
+                        <button onclick="navigateTo('marketplace')" class="w-full sm:w-auto flex items-center justify-center px-8 py-4 text-base font-medium rounded-full text-gray-900 bg-white border border-gray-200 hover:bg-gray-50 shadow-sm transition-all">
+                            <i class="fa-solid fa-bag-shopping mr-2"></i> Explore Marketplace
+                        </button>
+                    </div>
                 </div>
             </div>
+            
+            <!-- Background Decoration -->
+            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-indigo-50 opacity-50 blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-purple-50 opacity-50 blur-3xl pointer-events-none"></div>
+        </div>
 
-            <div class="group cursor-pointer">
-                <div class="bg-gray-100 aspect-square rounded-2xl mb-4 overflow-hidden relative">
-                    <div class="absolute top-4 left-4 bg-white px-3 py-1 rounded-full text-xs font-bold shadow-sm">Trending</div>
-                    <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&q=80&w=800" alt="Sneaker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                </div>
-                <div class="flex justify-between items-start">
-                    <div>
-                        <p class="text-sm text-gray-500 font-medium mb-1">Adidas</p>
-                        <h3 class="font-bold text-gray-900 text-lg">Yeezy Boost 350</h3>
+        <!-- AI Drag & Drop Preview -->
+        <div class="max-w-4xl mx-auto px-4 -mt-16 relative z-10">
+            <div class="bg-white rounded-3xl shadow-xl shadow-gray-200/50 p-8 border border-gray-100" onclick="navigateTo('ai-search')">
+                <div class="border-2 border-dashed border-indigo-200 rounded-2xl p-12 text-center hover:border-primary hover:bg-indigo-50/50 transition-all cursor-pointer group">
+                    <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-image text-2xl text-primary"></i>
                     </div>
-                    <p class="font-bold text-gray-900 text-lg">$220</p>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Drop a shoe image here</h3>
+                    <p class="text-gray-500">Seen a shoe you love? Let SoleAI find it instantly.</p>
                 </div>
             </div>
         </div>
-    </div>
 
+        <!-- Trending Section -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900">Trending Now</h2>
+                    <p class="text-gray-500 mt-2">The most searched and purchased styles this week.</p>
+                </div>
+                <button onclick="navigateTo('marketplace')" class="text-primary font-medium hover:text-indigo-700 hidden sm:block">View All Marketplace <i class="fa-solid fa-arrow-right ml-1"></i></button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product Card 1 -->
+                <div class="group cursor-pointer">
+                    <div class="bg-gray-100 aspect-square rounded-2xl mb-4 overflow-hidden relative">
+                        <div class="absolute top-4 left-4 bg-white px-3 py-1 rounded-full text-xs font-bold shadow-sm z-10">Streetwear</div>
+                        <img src="https://images.unsplash.com/photo-1552346154-21d32810baa3?auto=format&fit=crop&q=80&w=800" alt="Sneaker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 mix-blend-multiply">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium mb-1">Nike</p>
+                            <h3 class="font-bold text-gray-900 text-lg line-clamp-1">Air Max 270 React</h3>
+                        </div>
+                        <p class="font-bold text-gray-900 text-lg">$160</p>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="group cursor-pointer">
+                    <div class="bg-gray-100 aspect-square rounded-2xl mb-4 overflow-hidden relative">
+                        <div class="absolute top-4 left-4 bg-white px-3 py-1 rounded-full text-xs font-bold shadow-sm z-10 flex items-center"><i class="fa-solid fa-fire text-orange-500 mr-1"></i> Trending</div>
+                        <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&q=80&w=800" alt="Sneaker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 mix-blend-multiply">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium mb-1">Adidas</p>
+                            <h3 class="font-bold text-gray-900 text-lg line-clamp-1">Yeezy Boost 350</h3>
+                        </div>
+                        <p class="font-bold text-gray-900 text-lg">$220</p>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="group cursor-pointer">
+                    <div class="bg-gray-100 aspect-square rounded-2xl mb-4 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=800" alt="Sneaker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 mix-blend-multiply">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium mb-1">Nike</p>
+                            <h3 class="font-bold text-gray-900 text-lg line-clamp-1">Air Force 1 Red</h3>
+                        </div>
+                        <p class="font-bold text-gray-900 text-lg">$110</p>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="group cursor-pointer">
+                    <div class="bg-gray-100 aspect-square rounded-2xl mb-4 overflow-hidden relative">
+                        <div class="absolute top-4 left-4 bg-white px-3 py-1 rounded-full text-xs font-bold shadow-sm z-10">Sustainable</div>
+                        <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&q=80&w=800" alt="Sneaker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 mix-blend-multiply">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium mb-1">New Balance</p>
+                            <h3 class="font-bold text-gray-900 text-lg line-clamp-1">574 Core</h3>
+                        </div>
+                        <p class="font-bold text-gray-900 text-lg">$85</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 2. MARKETPLACE VIEW                        -->
+    <!-- ========================================== -->
+    <section id="view-marketplace" class="page-view bg-white pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- AI Search Bar -->
+            <div class="relative max-w-3xl mx-auto mb-12">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <i class="fa-solid fa-sparkles text-primary"></i>
+                </div>
+                <input type="text" class="block w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-full text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-0 focus:border-primary text-lg transition-colors" placeholder="Ask AI: 'Find white sneakers under $100 similar to Samba'">
+                <div class="absolute inset-y-0 right-2 flex items-center">
+                    <button class="bg-black text-white px-6 py-2 rounded-full hover:bg-gray-800 transition-colors">Search</button>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8">
+                <!-- Sidebar Filters -->
+                <div class="w-full md:w-64 flex-shrink-0">
+                    <h3 class="font-bold text-lg mb-6 flex items-center"><i class="fa-solid fa-filter mr-2"></i> Filters</h3>
+                    
+                    <div class="space-y-6">
+                        <!-- Filter Group -->
+                        <div>
+                            <h4 class="font-semibold mb-3 text-sm text-gray-900">Brand</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" class="rounded text-primary focus:ring-primary w-4 h-4">
+                                    <span class="text-sm text-gray-600">Nike</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" class="rounded text-primary focus:ring-primary w-4 h-4" checked>
+                                    <span class="text-sm text-gray-600">Adidas</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" class="rounded text-primary focus:ring-primary w-4 h-4">
+                                    <span class="text-sm text-gray-600">New Balance</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" class="rounded text-primary focus:ring-primary w-4 h-4">
+                                    <span class="text-sm text-gray-600">Asics</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Filter Group -->
+                        <div>
+                            <h4 class="font-semibold mb-3 text-sm text-gray-900">Price Range</h4>
+                            <input type="range" class="w-full accent-primary" min="0" max="500">
+                            <div class="flex justify-between text-xs text-gray-500 mt-2">
+                                <span>$0</span>
+                                <span>$500+</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="flex-1">
+                    <div class="flex justify-between items-center mb-6">
+                        <p class="text-gray-500">Showing 124 results</p>
+                        <select class="border-gray-300 rounded-md text-sm py-2 pl-3 pr-8 focus:ring-primary focus:border-primary">
+                            <option>Recommended (AI)</option>
+                            <option>Newest</option>
+                            <option>Price: Low to High</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Repeated Product Cards for Demo -->
+                        <script>
+                            const products = [
+                                { name: "Samba OG", brand: "Adidas", price: "$100", img: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500&auto=format&fit=crop&q=60" },
+                                { name: "Air Force 1 '07", brand: "Nike", price: "$110", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500&auto=format&fit=crop&q=60" },
+                                { name: "550 White Grey", brand: "New Balance", price: "$120", img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=500&auto=format&fit=crop&q=60" },
+                                { name: "Gazelle Indoor", brand: "Adidas", price: "$150", img: "https://images.unsplash.com/photo-1518002171953-a080ee817e1f?w=500&auto=format&fit=crop&q=60" },
+                                { name: "Dunk Low Retro", brand: "Nike", price: "$115", img: "https://images.unsplash.com/photo-1579338908476-3a3a1d71a706?w=500&auto=format&fit=crop&q=60" },
+                                { name: "GEL-Kayano 14", brand: "Asics", price: "$160", img: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=500&auto=format&fit=crop&q=60" }
+                            ];
+                            
+                            products.forEach(p => {
+                                document.write(`
+                                <div class="group cursor-pointer">
+                                    <div class="bg-gray-100 aspect-square rounded-2xl mb-4 overflow-hidden relative">
+                                        <div class="absolute top-3 right-3 bg-white w-8 h-8 rounded-full flex items-center justify-center shadow-sm opacity-0 group-hover:opacity-100 transition-opacity z-10 text-gray-400 hover:text-red-500">
+                                            <i class="fa-regular fa-heart"></i>
+                                        </div>
+                                        <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 mix-blend-multiply">
+                                    </div>
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <p class="text-sm text-gray-500 font-medium mb-1">${p.brand}</p>
+                                            <h3 class="font-bold text-gray-900 text-base line-clamp-1">${p.name}</h3>
+                                        </div>
+                                        <p class="font-bold text-gray-900">${p.price}</p>
+                                    </div>
+                                </div>
+                                `);
+                            });
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. AI SEARCH VIEW                          -->
+    <!-- ========================================== -->
+    <section id="view-ai-search" class="page-view bg-gray-50 min-h-screen pb-20">
+        <div class="max-w-5xl mx-auto px-4 pt-10">
+            <!-- Upload State -->
+            <div id="ai-upload-state" class="text-center">
+                <h2 class="text-3xl font-bold mb-4">AI Visual Search</h2>
+                <p class="text-gray-500 mb-8 max-w-xl mx-auto">Upload any footwear image. Our AI will analyze the shape, color, and texture to find exact matches and similar styles.</p>
+                
+                <div class="bg-white rounded-3xl shadow-xl p-10 border border-gray-100 max-w-2xl mx-auto">
+                    <div class="border-2 border-dashed border-indigo-200 rounded-2xl p-16 flex flex-col items-center justify-center cursor-pointer hover:border-primary hover:bg-indigo-50/30 transition-all" onclick="startAIScan()">
+                        <div class="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mb-6">
+                            <i class="fa-solid fa-cloud-arrow-up text-3xl text-primary"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Click to upload</h3>
+                        <p class="text-gray-500 mb-6">or drag and drop a photo here</p>
+                        <button class="bg-black text-white px-8 py-3 rounded-full font-medium hover:bg-gray-800 transition-colors">Select Image</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scanning State -->
+            <div id="ai-scanning-state" class="hidden text-center py-20">
+                <h2 class="text-2xl font-bold mb-2 animate-pulse text-primary">Analyzing Image...</h2>
+                <p class="text-gray-500 mb-10">Detecting shape, material, and brand characteristics</p>
+                
+                <div class="relative w-64 h-64 mx-auto rounded-2xl overflow-hidden border-4 border-indigo-100 shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format&fit=crop&q=60" class="w-full h-full object-cover">
+                    <!-- Scanner Animation -->
+                    <div class="absolute inset-0 scanner-line animate-scan"></div>
+                    <div class="absolute inset-0 border-2 border-primary opacity-50 rounded-2xl"></div>
+                </div>
+            </div>
+
+            <!-- Results State -->
+            <div id="ai-results-state" class="hidden">
+                <div class="flex items-center mb-8">
+                    <button onclick="resetAIScan()" class="mr-4 text-gray-500 hover:text-gray-900"><i class="fa-solid fa-arrow-left text-xl"></i></button>
+                    <h2 class="text-2xl font-bold">AI Search Results</h2>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-8">
+                    <!-- Original Image -->
+                    <div class="w-full md:w-1/3">
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 sticky top-24">
+                            <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">Your Image</h3>
+                            <div class="aspect-square rounded-xl overflow-hidden mb-4">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format&fit=crop&q=60" class="w-full h-full object-cover">
+                            </div>
+                            <div class="bg-indigo-50 rounded-xl p-4 border border-indigo-100">
+                                <h4 class="font-bold text-gray-900 text-sm mb-2 flex items-center"><i class="fa-solid fa-microchip text-primary mr-2"></i> AI Detected:</h4>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Category: Sneaker</li>
+                                    <li>• Primary Color: Red/White</li>
+                                    <li>• Material: Leather</li>
+                                    <li>• Style: Classic / Lifestyle</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Matches -->
+                    <div class="w-full md:w-2/3">
+                        <h3 class="text-xl font-bold mb-4">Exact Match</h3>
+                        <div class="bg-white rounded-2xl p-4 flex gap-6 items-center shadow-sm border border-green-200 mb-8">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format&fit=crop&q=60" class="w-32 h-32 rounded-xl object-cover">
+                            <div class="flex-1">
+                                <div class="inline-block bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-bold mb-2">99% Match Score</div>
+                                <h4 class="font-bold text-xl">Nike Air Force 1 Low Red</h4>
+                                <p class="text-gray-500 text-sm mb-3">Available from 3 sellers</p>
+                                <p class="font-bold text-xl">$110</p>
+                            </div>
+                            <button class="bg-black text-white px-6 py-3 rounded-full hover:bg-gray-800">Buy Now</button>
+                        </div>
+
+                        <h3 class="text-xl font-bold mb-4">Similar Alternatives</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-white rounded-2xl p-4 flex gap-4 shadow-sm border border-gray-100 items-center">
+                                <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500&auto=format&fit=crop&q=60" class="w-20 h-20 rounded-lg object-cover bg-gray-100">
+                                <div>
+                                    <div class="text-xs text-primary font-bold mb-1">85% Similar Shape</div>
+                                    <h4 class="font-bold text-sm">Adidas Samba Red</h4>
+                                    <p class="font-bold">$100</p>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-2xl p-4 flex gap-4 shadow-sm border border-gray-100 items-center">
+                                <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500&auto=format&fit=crop&q=60" class="w-20 h-20 rounded-lg object-cover bg-gray-100">
+                                <div>
+                                    <div class="text-xs text-primary font-bold mb-1">78% Similar Vibe</div>
+                                    <h4 class="font-bold text-sm">Nike Dunk Low</h4>
+                                    <p class="font-bold">$120</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. SELLER DASHBOARD VIEW                   -->
+    <!-- ========================================== -->
+    <section id="view-seller" class="page-view bg-gray-50 min-h-screen">
+        <div class="flex h-screen overflow-hidden">
+            <!-- Sidebar -->
+            <div class="w-64 bg-slate-900 text-white flex flex-col transition-all">
+                <div class="h-20 flex items-center px-6 border-b border-slate-800">
+                    <i class="fa-solid fa-store text-indigo-400 text-xl mr-3"></i>
+                    <span class="font-bold text-xl">Seller Hub</span>
+                </div>
+                <div class="flex-1 overflow-y-auto py-6">
+                    <nav class="space-y-1 px-3">
+                        <a href="#" class="bg-slate-800 text-white group flex items-center px-3 py-3 text-sm font-medium rounded-md">
+                            <i class="fa-solid fa-chart-pie mr-3 text-indigo-400 w-5 text-center"></i> Overview
+                        </a>
+                        <a href="#" class="text-slate-300 hover:bg-slate-800 hover:text-white group flex items-center px-3 py-3 text-sm font-medium rounded-md transition-colors">
+                            <i class="fa-solid fa-box mr-3 text-slate-400 w-5 text-center"></i> Products
+                        </a>
+                        <a href="#" class="text-slate-300 hover:bg-slate-800 hover:text-white group flex items-center px-3 py-3 text-sm font-medium rounded-md transition-colors">
+                            <i class="fa-solid fa-cart-shopping mr-3 text-slate-400 w-5 text-center"></i> Orders
+                        </a>
+                        <a href="#" class="text-slate-300 hover:bg-slate-800 hover:text-white group flex items-center px-3 py-3 text-sm font-medium rounded-md transition-colors">
+                            <i class="fa-solid fa-chart-line mr-3 text-slate-400 w-5 text-center"></i> Analytics
+                        </a>
+                    </nav>
+                </div>
+                <!-- Back to Main Site -->
+                <div class="p-4 border-t border-slate-800">
+                    <button onclick="navigateTo('home')" class="w-full flex items-center text-sm text-slate-400 hover:text-white transition-colors">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Back to Marketplace
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="flex-1 overflow-y-auto bg-slate-50">
+                <!-- Header -->
+                <header class="bg-white border-b border-gray-200 h-20 flex items-center justify-between px-8">
+                    <h1 class="text-2xl font-bold text-gray-900">Dashboard</h1>
+                    <div class="flex items-center space-x-4">
+                        <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 shadow-sm">
+                            <i class="fa-solid fa-plus mr-1"></i> Add Product
+                        </button>
+                        <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center text-primary font-bold">
+                            SK
+                        </div>
+                    </div>
+                </header>
+
+                <div class="p-8">
+                    <!-- Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <p class="text-sm font-medium text-gray-500 mb-1">Total Sales (Today)</p>
+                            <h3 class="text-3xl font-bold text-gray-900">$2,450.00</h3>
+                            <p class="text-sm text-green-600 mt-2 flex items-center"><i class="fa-solid fa-arrow-trend-up mr-1"></i> +12.5% from yesterday</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <p class="text-sm font-medium text-gray-500 mb-1">Orders</p>
+                            <h3 class="text-3xl font-bold text-gray-900">34</h3>
+                            <p class="text-sm text-green-600 mt-2 flex items-center"><i class="fa-solid fa-arrow-trend-up mr-1"></i> +4 new this hour</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-indigo-600 to-purple-600 p-6 rounded-2xl shadow-md text-white relative overflow-hidden">
+                            <div class="relative z-10">
+                                <p class="text-sm font-medium text-indigo-100 mb-1 flex items-center"><i class="fa-solid fa-sparkles mr-2"></i> AI Trend Alert</p>
+                                <h3 class="text-xl font-bold mb-2">Chunky Sneakers Trending</h3>
+                                <p class="text-sm text-indigo-100">Searches up 45% in your area. Consider restocking.</p>
+                            </div>
+                            <i class="fa-solid fa-arrow-trend-up absolute -bottom-4 -right-4 text-7xl opacity-20"></i>
+                        </div>
+                    </div>
+
+                    <!-- Bottom row -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Recent Orders -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                            <h3 class="text-lg font-bold text-gray-900 mb-4">Recent Orders</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between border-b border-gray-50 pb-4">
+                                    <div class="flex items-center">
+                                        <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center mr-3">
+                                            <i class="fa-solid fa-shoe-prints text-gray-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-sm text-gray-900">Nike Dunk Low</p>
+                                            <p class="text-xs text-gray-500">Order #8493 • Size 10</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-bold">Shipped</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center mr-3">
+                                            <i class="fa-solid fa-shoe-prints text-gray-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-sm text-gray-900">Adidas Samba</p>
+                                            <p class="text-xs text-gray-500">Order #8494 • Size 8.5</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded text-xs font-bold">Pending</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inventory Alerts -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                            <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center"><i class="fa-solid fa-triangle-exclamation text-amber-500 mr-2"></i> Inventory Alerts</h3>
+                            <div class="bg-amber-50 border border-amber-100 rounded-xl p-4 flex items-start">
+                                <i class="fa-solid fa-bell text-amber-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-bold text-sm text-gray-900">Low Stock: Jordan 1 Retro</h4>
+                                    <p class="text-xs text-gray-600 mt-1">Only 2 pairs left in Size 9. AI predicts they will sell out within 48 hours based on current search volume.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SoleAI Copilot Widget -->
+            <div class="absolute bottom-6 right-6 flex flex-col items-end">
+                <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 w-80 mb-4 overflow-hidden" id="ai-chat-window" style="display: none;">
+                    <div class="bg-gradient-to-r from-primary to-secondary p-4 text-white flex justify-between items-center">
+                        <div class="flex items-center"><i class="fa-solid fa-robot mr-2"></i> <b>SoleAI Copilot</b></div>
+                        <button onclick="document.getElementById('ai-chat-window').style.display='none'"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="p-4 h-48 overflow-y-auto text-sm space-y-3 bg-gray-50">
+                        <div class="bg-indigo-100 text-indigo-900 p-3 rounded-lg rounded-tl-none inline-block max-w-[85%]">
+                            Hi! I noticed your "New Balance 550" listing is missing a detailed description. Want me to generate an SEO-optimized one?
+                        </div>
+                    </div>
+                    <div class="p-3 bg-white border-t border-gray-100 flex items-center">
+                        <input type="text" placeholder="Ask AI..." class="flex-1 bg-gray-100 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary">
+                        <button class="w-8 h-8 bg-primary text-white rounded-full ml-2 flex items-center justify-center"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+                    </div>
+                </div>
+                <button onclick="document.getElementById('ai-chat-window').style.display='block'" class="w-14 h-14 bg-black text-white rounded-full shadow-xl flex items-center justify-center hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-sparkles text-xl text-primary animate-pulse"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. MOBILE APP PROTOTYPE VIEW               -->
+    <!-- ========================================== -->
+    <section id="view-mobile" class="page-view bg-slate-900 min-h-screen py-10 flex flex-col items-center">
+        <div class="text-center text-white mb-8">
+            <h2 class="text-3xl font-bold flex items-center justify-center"><i class="fa-solid fa-mobile-screen mr-2"></i> Mobile App Simulator</h2>
+            <p class="text-slate-400 mt-2">Gen-Z focused, mobile-first experience.</p>
+            <button onclick="navigateTo('home')" class="mt-4 text-primary hover:text-indigo-400 text-sm"><i class="fa-solid fa-arrow-left"></i> Exit Simulator</button>
+        </div>
+
+        <!-- Phone Frame -->
+        <div class="w-[375px] h-[812px] bg-white rounded-[40px] mobile-frame overflow-hidden relative flex flex-col">
+            <!-- Dynamic Status Bar -->
+            <div class="h-12 bg-white flex justify-between items-center px-6 text-xs font-bold z-20">
+                <span>9:41</span>
+                <div class="flex space-x-1">
+                    <i class="fa-solid fa-signal"></i>
+                    <i class="fa-solid fa-wifi"></i>
+                    <i class="fa-solid fa-battery-full"></i>
+                </div>
+            </div>
+
+            <!-- Mobile View Containers -->
+            <div class="flex-1 overflow-y-auto relative bg-gray-50 hide-scrollbar" id="mobile-content-area">
+                
+                <!-- Mobile Home Feed -->
+                <div id="m-home" class="mobile-view active pb-20">
+                    <div class="px-5 pt-2 pb-4 bg-white sticky top-0 z-10">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-black text-xl tracking-tighter">SoleConnect.</span>
+                            <button class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center"><i class="fa-regular fa-bell"></i></button>
+                        </div>
+                        <div class="bg-gray-100 rounded-full flex items-center px-4 py-3">
+                            <i class="fa-solid fa-magnifying-glass text-gray-400 mr-2"></i>
+                            <input type="text" placeholder="Search shoes, brands..." class="bg-transparent text-sm w-full focus:outline-none">
+                        </div>
+                    </div>
+                    
+                    <div class="px-5 mt-4">
+                        <div class="bg-gradient-to-r from-primary to-secondary rounded-2xl p-5 text-white shadow-md relative overflow-hidden mb-6">
+                            <h3 class="font-bold text-lg mb-1 relative z-10">AI Fit Recommendation</h3>
+                            <p class="text-xs opacity-90 relative z-10">Scan your foot for perfect sizing across all brands.</p>
+                            <button class="mt-3 bg-white text-black px-4 py-2 text-xs font-bold rounded-full relative z-10">Start Scan</button>
+                            <i class="fa-solid fa-shoe-prints absolute -right-2 -bottom-2 text-6xl opacity-20"></i>
+                        </div>
+
+                        <div class="flex justify-between items-end mb-3">
+                            <h3 class="font-bold text-lg">Just Dropped</h3>
+                        </div>
+                        <!-- Horizontal Scroll -->
+                        <div class="flex space-x-4 overflow-x-auto pb-4 hide-scrollbar">
+                            <div class="w-40 flex-shrink-0 cursor-pointer" onclick="switchMobileView('m-product')">
+                                <div class="bg-gray-100 rounded-2xl h-40 mb-2 relative overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1552346154-21d32810baa3?w=300&auto=format&fit=crop&q=60" class="w-full h-full object-cover mix-blend-multiply">
+                                </div>
+                                <h4 class="font-bold text-sm leading-tight">Air Max 270</h4>
+                                <p class="text-gray-500 text-xs">$160</p>
+                            </div>
+                            <div class="w-40 flex-shrink-0">
+                                <div class="bg-gray-100 rounded-2xl h-40 mb-2 relative overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=300&auto=format&fit=crop&q=60" class="w-full h-full object-cover mix-blend-multiply">
+                                </div>
+                                <h4 class="font-bold text-sm leading-tight">Yeezy Boost</h4>
+                                <p class="text-gray-500 text-xs">$220</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile AI Camera -->
+                <div id="m-ai" class="mobile-view h-full bg-black">
+                    <div class="h-full w-full relative flex flex-col">
+                        <!-- Simulated Camera View -->
+                        <img src="https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=800&auto=format&fit=crop&q=80" class="absolute inset-0 w-full h-full object-cover opacity-80">
+                        
+                        <!-- Header -->
+                        <div class="relative z-10 px-5 pt-4 flex justify-between items-center text-white">
+                            <button onclick="switchMobileView('m-home')"><i class="fa-solid fa-xmark text-2xl"></i></button>
+                            <span class="font-bold text-sm bg-black/50 px-3 py-1 rounded-full backdrop-blur-md">Visual Search</span>
+                            <i class="fa-solid fa-bolt text-xl"></i>
+                        </div>
+
+                        <!-- Focus Frame -->
+                        <div class="flex-1 relative z-10 flex items-center justify-center">
+                            <div class="w-64 h-64 border-2 border-white/50 rounded-3xl relative">
+                                <!-- Corner markings -->
+                                <div class="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-primary rounded-tl-3xl"></div>
+                                <div class="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-primary rounded-tr-3xl"></div>
+                                <div class="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-primary rounded-bl-3xl"></div>
+                                <div class="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-primary rounded-br-3xl"></div>
+                                <!-- Scanning animation -->
+                                <div class="absolute inset-0 scanner-line animate-scan opacity-50 rounded-3xl"></div>
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 pb-8 px-5 text-center">
+                            <p class="text-white mb-6 text-sm drop-shadow-md">Point camera at a shoe to identify it</p>
+                            <div class="flex justify-center items-center space-x-6">
+                                <button class="w-12 h-12 bg-white/20 rounded-full backdrop-blur-md flex items-center justify-center text-white"><i class="fa-solid fa-image"></i></button>
+                                <button class="w-20 h-20 border-4 border-primary rounded-full p-1" onclick="switchMobileView('m-product')">
+                                    <div class="w-full h-full bg-white rounded-full"></div>
+                                </button>
+                                <button class="w-12 h-12 bg-white/20 rounded-full backdrop-blur-md flex items-center justify-center text-white"><i class="fa-solid fa-rotate"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Product Detail -->
+                <div id="m-product" class="mobile-view bg-white pb-24">
+                    <div class="relative h-[400px] bg-gray-100 rounded-b-[40px] overflow-hidden">
+                        <div class="absolute top-4 left-5 right-5 flex justify-between z-10">
+                            <button onclick="switchMobileView('m-home')" class="w-10 h-10 bg-white/80 backdrop-blur rounded-full flex items-center justify-center"><i class="fa-solid fa-arrow-left"></i></button>
+                            <button class="w-10 h-10 bg-white/80 backdrop-blur rounded-full flex items-center justify-center"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1552346154-21d32810baa3?w=800&auto=format&fit=crop&q=80" class="w-full h-full object-cover mix-blend-multiply">
+                        <div class="absolute bottom-4 left-0 right-0 flex justify-center space-x-2">
+                            <div class="w-2 h-2 bg-black rounded-full"></div>
+                            <div class="w-2 h-2 bg-gray-300 rounded-full"></div>
+                            <div class="w-2 h-2 bg-gray-300 rounded-full"></div>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pt-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h2 class="text-2xl font-black leading-tight">Air Max 270 React</h2>
+                                <p class="text-gray-500 font-medium">Nike</p>
+                            </div>
+                            <span class="text-xl font-bold">$160</span>
+                        </div>
+
+                        <!-- AI Size Recommendation -->
+                        <div class="mt-4 bg-indigo-50 rounded-xl p-3 flex items-center border border-indigo-100">
+                            <i class="fa-solid fa-wand-magic-sparkles text-primary mr-3 text-lg"></i>
+                            <div class="flex-1">
+                                <p class="text-xs font-bold text-indigo-900">AI Size Recommendation</p>
+                                <p class="text-xs text-indigo-700">Based on your past purchases, we recommend Size 10.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6">
+                            <h3 class="font-bold text-sm mb-3">Select Size</h3>
+                            <div class="flex space-x-3 overflow-x-auto hide-scrollbar pb-2">
+                                <button class="w-12 h-12 flex-shrink-0 border border-gray-200 rounded-xl font-medium text-sm flex items-center justify-center">9</button>
+                                <button class="w-12 h-12 flex-shrink-0 border border-gray-200 rounded-xl font-medium text-sm flex items-center justify-center">9.5</button>
+                                <button class="w-12 h-12 flex-shrink-0 border-2 border-primary bg-primary text-white rounded-xl font-bold text-sm flex items-center justify-center shadow-md">10</button>
+                                <button class="w-12 h-12 flex-shrink-0 border border-gray-200 rounded-xl font-medium text-sm flex items-center justify-center">10.5</button>
+                                <button class="w-12 h-12 flex-shrink-0 border border-gray-200 rounded-xl font-medium text-sm flex items-center justify-center text-gray-300 line-through">11</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fixed Bottom Action Bar for Product -->
+                    <div class="absolute bottom-0 left-0 right-0 p-5 bg-white border-t border-gray-100 z-20">
+                        <button class="w-full bg-black text-white py-4 rounded-2xl font-bold text-sm shadow-xl flex justify-center items-center">
+                            Add to Cart <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Mobile Bottom Navigation (Hidden on specific screens like AI camera or Product) -->
+            <div id="mobile-nav" class="h-20 bg-white border-t border-gray-100 flex justify-around items-center px-2 pb-4 z-20">
+                <button onclick="switchMobileView('m-home')" class="p-2 text-black flex flex-col items-center">
+                    <i class="fa-solid fa-house text-xl mb-1"></i>
+                    <span class="text-[10px] font-medium">Home</span>
+                </button>
+                <button class="p-2 text-gray-400 flex flex-col items-center">
+                    <i class="fa-solid fa-bag-shopping text-xl mb-1"></i>
+                    <span class="text-[10px] font-medium">Shop</span>
+                </button>
+                <!-- Floating AI Button -->
+                <div class="relative -top-5">
+                    <button onclick="switchMobileView('m-ai')" class="w-14 h-14 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center shadow-lg shadow-indigo-200 text-white transform transition hover:scale-105">
+                        <i class="fa-solid fa-camera text-xl"></i>
+                    </button>
+                </div>
+                <button class="p-2 text-gray-400 flex flex-col items-center">
+                    <i class="fa-solid fa-heart text-xl mb-1"></i>
+                    <span class="text-[10px] font-medium">Saved</span>
+                </button>
+                <button class="p-2 text-gray-400 flex flex-col items-center">
+                    <i class="fa-solid fa-user text-xl mb-1"></i>
+                    <span class="text-[10px] font-medium">Profile</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- APPLICATION LOGIC                          -->
+    <!-- ========================================== -->
+    <script>
+        // Main Navigation Logic
+        function navigateTo(viewId) {
+            // Hide all views
+            document.querySelectorAll('.page-view').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Show target view
+            const target = document.getElementById('view-' + viewId);
+            if(target) target.classList.add('active');
+
+            // Handle Global Nav Visibility
+            const globalNav = document.getElementById('global-nav');
+            if (viewId === 'seller' || viewId === 'mobile') {
+                globalNav.style.transform = 'translateY(-100%)';
+                setTimeout(() => globalNav.style.display = 'none', 300);
+            } else {
+                globalNav.style.display = 'block';
+                setTimeout(() => globalNav.style.transform = 'translateY(0)', 10);
+            }
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+
+            // If navigating to mobile, ensure home screen is shown
+            if (viewId === 'mobile') {
+                switchMobileView('m-home');
+            }
+        }
+
+        // AI Search Desktop Logic
+        function startAIScan() {
+            document.getElementById('ai-upload-state').classList.add('hidden');
+            document.getElementById('ai-scanning-state').classList.remove('hidden');
+            
+            // Simulate 2 second scan
+            setTimeout(() => {
+                document.getElementById('ai-scanning-state').classList.add('hidden');
+                document.getElementById('ai-results-state').classList.remove('hidden');
+            }, 2500);
+        }
+
+        function resetAIScan() {
+            document.getElementById('ai-results-state').classList.add('hidden');
+            document.getElementById('ai-upload-state').classList.remove('hidden');
+        }
+
+        // Mobile Simulator Logic
+        function switchMobileView(viewId) {
+            // Hide all mobile views
+            document.querySelectorAll('.mobile-view').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Show target mobile view
+            document.getElementById(viewId).classList.add('active');
+
+            // Handle Mobile Bottom Nav visibility
+            const mobileNav = document.getElementById('mobile-nav');
+            if (viewId === 'm-ai' || viewId === 'm-product') {
+                mobileNav.style.display = 'none';
+            } else {
+                mobileNav.style.display = 'flex';
+            }
+        }
+
+        // Initialize custom css for hiding scrollbar
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .hide-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .hide-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
 </body>
 </html>
