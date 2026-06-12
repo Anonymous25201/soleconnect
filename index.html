@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoleConnect | AI-Powered Footwear Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <span class="text-indigo-600 text-3xl mr-2">✨</span>
+                    <span class="font-bold text-2xl tracking-tight text-gray-900">SoleConnect</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-900 font-medium hover:text-indigo-600 transition-colors">Marketplace</a>
+                    <a href="#" class="text-gray-500 font-medium hover:text-indigo-600 transition-colors">AI Search</a>
+                    <a href="#" class="text-gray-500 font-medium hover:text-indigo-600 transition-colors">Sell on Sole</a>
+                    <button class="bg-black text-white px-6 py-2.5 rounded-full font-medium hover:bg-gray-800 transition-all">Sign In</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="relative bg-white overflow-hidden border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24">
+            <div class="text-center max-w-4xl mx-auto">
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-gray-900 mb-6">
+                    Discover Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">Next Step</span> with AI.
+                </h1>
+                <p class="text-xl text-gray-500 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    Upload any shoe image, discover similar styles, and shop from hundreds of footwear brands in one intelligent marketplace.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <button class="w-full sm:w-auto flex items-center justify-center px-8 py-4 text-base font-medium rounded-full text-white bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-200 transition-all">
+                        🔍 Upload Image
+                    </button>
+                    <button class="w-full sm:w-auto flex items-center justify-center px-8 py-4 text-base font-medium rounded-full text-gray-900 bg-white border border-gray-200 hover:bg-gray-50 shadow-sm transition-all">
+                        🛍 Explore Marketplace
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 py-16 -mt-12 relative z-10">
+        <div class="bg-white rounded-3xl shadow-xl shadow-gray-200/50 p-8 border border-gray-100">
+            <div class="border-2 border-dashed border-gray-300 rounded-2xl p-12 text-center hover:border-indigo-500 hover:bg-indigo-50 transition-all cursor-pointer group">
+                <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                    <span class="text-2xl">📸</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Drop an image here</h3>
+                <p class="text-gray-500">Seen a shoe you love? Upload a photo and let SoleAI find it.</p>
+                <button class="mt-6 px-6 py-2 bg-white border border-gray-200 rounded-full text-sm font-medium hover:bg-gray-50">Browse Files</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <h2 class="text-3xl font-bold text-gray-900">Trending Now</h2>
+                <p class="text-gray-500 mt-2">The most searched and purchased styles this week.</p>
+            </div>
+            <button class="text-indigo-600 font-medium hover:text-indigo-700">View All →</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="group cursor-pointer">
+                <div class="bg-gray-100 aspect-square rounded-2xl mb-4 overflow-hidden relative">
+                    <div class="absolute top-4 left-4 bg-white px-3 py-1 rounded-full text-xs font-bold shadow-sm">Streetwear</div>
+                    <img src="https://images.unsplash.com/photo-1552346154-21d32810baa3?auto=format&fit=crop&q=80&w=800" alt="Sneaker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-sm text-gray-500 font-medium mb-1">Nike</p>
+                        <h3 class="font-bold text-gray-900 text-lg">Air Max 270 React</h3>
+                    </div>
+                    <p class="font-bold text-gray-900 text-lg">$160</p>
+                </div>
+            </div>
+
+            <div class="group cursor-pointer">
+                <div class="bg-gray-100 aspect-square rounded-2xl mb-4 overflow-hidden relative">
+                    <div class="absolute top-4 left-4 bg-white px-3 py-1 rounded-full text-xs font-bold shadow-sm">Trending</div>
+                    <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&q=80&w=800" alt="Sneaker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-sm text-gray-500 font-medium mb-1">Adidas</p>
+                        <h3 class="font-bold text-gray-900 text-lg">Yeezy Boost 350</h3>
+                    </div>
+                    <p class="font-bold text-gray-900 text-lg">$220</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
